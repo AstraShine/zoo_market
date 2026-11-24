@@ -226,3 +226,135 @@ components:
         - code
         - message
 ```
+
+```dbml
+Table users {
+  id integer [primary key]
+  first_nm varchar  [not null]
+  last_nm varchar  [not null]
+  middle_nm varchar
+  birth_dt date
+  phone_num varchar [unique, not null]
+  email varchar [unique, not null]
+  created_at_dttm timestamp
+}
+
+Table products {
+  id integer [primary key]
+  title varchar [not null]
+  description varchar
+  product_img image
+  seller varchar [not null]
+  price integer [not null]
+  created_at_dttm timestamp
+}
+
+Table orders {
+  id inreger [primary key]
+  user_id integer [not null]
+  price integer
+  receiving_method receiving_method
+  puyment_method puyment_method
+  status order_status
+  is_paid booleand
+  created_at_dttm timestamp
+}
+
+Table orders_x_products
+{
+  id integer [primary key]
+  order_id integer
+  product_id integer
+}
+
+Table comments {
+  id integer [primary key]
+  user_id integer [not null]
+  product_id integer [not null]
+  score integer(5)
+  text varchar
+  created_at_dttm timestamp
+}
+
+Table appointments {
+  id integer [primary key]
+  user_id integer [not null]
+  service_id varchar [not null]
+  created_at_dttm timestamp
+}
+
+Table favorites {
+  id integer [primary key]
+  user_id integer [not null]
+  product_id integer [not null]
+}
+
+Table donations {
+  id integer [primary key]
+  user_id integer [not null]
+  shelter_id varchar [not null]
+}
+
+Table servicer {
+  id integer [primary key]
+  name varchar [not null]
+  descripsion varchar
+  address varchar
+  phone varchar
+}
+
+Table shelters {
+  id integer [primary key]
+  name varchar [not null]
+  descripsion varchar
+  address varchar
+  phone varchar
+}
+
+Table bank_cards {
+  id integer [primary key]
+  user_id integer [not null]
+  card_brand varchar
+  card_last4 integer(4)
+}
+
+enum receiving_method {
+  Пункт_выдачи
+  Курьер
+}
+enum puyment_method {
+  Оплата_при_покупке
+  Оплата_при_получении
+}
+enum order_status {
+  Создан
+  В_пути
+  Доставлен
+  Получен
+  Отменён
+}
+
+Ref: "orders"."user_id" ?> "users"."id"
+
+Ref: "comments"."user_id" ?> "users"."id"
+
+Ref: "comments"."product_id" ?> "products"."id"
+
+Ref: "appointments"."user_id" ?> "users"."id"
+
+Ref: "favorites"."user_id" ?> "users"."id"
+
+Ref: "appointments"."service_id" ?> "servicer"."id"
+
+Ref: "favorites"."product_id" ?> "products"."id"
+
+Ref: "donations"."user_id" ?> "users"."id"
+
+Ref: "donations"."shelter_id" ?> "shelters"."id"
+
+Ref: "bank_cards"."user_id" ?> "users"."id"
+
+Ref: "orders_x_products"."product_id" ?>? "products"."id"
+
+Ref: "orders_x_products"."order_id" ?>? "orders"."id"
+```
