@@ -110,3 +110,6 @@
 
 ### Оформление заказа, оплата и получение
 ![S1 Order Payment Delivery](diagrams/S1_Order_Payment_Delivery.svg)
+
+### Каталог, поиск и рекомендации
+![S2 Catalog Search Recommendations](diagrams/S2_Catalog_Search_Recommendations.svg)
