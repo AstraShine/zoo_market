@@ -1,0 +1,36 @@
+@startuml C1_System_Context
+!includeurl https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+
+LAYOUT_WITH_LEGEND()
+skinparam backgroundColor #FAFAFA
+skinparam shadowing false
+
+title <b>ZooMarket — C1: System Context</b>\n<size:11><i>Кто пользуется системой и с какими внешними системами она взаимодействует</i></size>
+
+Person(buyer, "Покупатель", "Ищет товары, оформляет и оплачивает заказы")
+Person(breeder, "Заводчик", "Размещает объявления о продаже животных")
+Person(staff, "Сотрудник магазина", "Выдаёт заказы при самовывозе")
+Person(admin, "Администратор", "Модерирует объявления и контент")
+
+System(zoo, "ZooMarket", "Интернет-магазин зоотоваров и платформа услуг")
+
+System_Ext(onec, "1С", "Каталог, остатки, магазины сети «Зоология»")
+System_Ext(bank, "Банк (эквайринг)", "Онлайн-оплата заказов")
+System_Ext(courier, "Курьерская служба", "Доставка заказов")
+System_Ext(notify, "SMS / Push-шлюз", "Отправка уведомлений")
+System_Ext(mis, "МИС ветклиники", "Запись на приём (фаза 2)")
+System_Ext(shelter, "Приюты", "Приём донатов (фаза 2)")
+
+Rel(buyer, zoo, "Ищет товары, оформляет заказ,\nоплачивает, забирает")
+Rel(breeder, zoo, "Размещает объявление\nо продаже животного")
+Rel(staff, zoo, "Обрабатывает заказы\nна самовывоз")
+Rel(admin, zoo, "Модерирует объявления\nи контент")
+
+Rel(zoo, onec, "Получает каталог и остатки,\nотправляет заказы")
+Rel(zoo, bank, "Инициирует оплату,\nпринимает вебхуки")
+Rel(zoo, courier, "Передаёт заказы на доставку,\nполучает трекинг")
+Rel(zoo, notify, "Отправляет SMS и push")
+Rel(zoo, mis, "Создаёт записи на приём")
+Rel(zoo, shelter, "Перечисляет донаты")
+
+@enduml
