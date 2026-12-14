@@ -1,5 +1,5 @@
 @startuml C1_System_Context
-!includeurl https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+!includeurl https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/v2.11.0/C4_Context.puml
 
 LAYOUT_WITH_LEGEND()
 skinparam backgroundColor #FAFAFA
