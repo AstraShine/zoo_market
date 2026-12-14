@@ -106,3 +106,8 @@
 ## Диаграмма вариантов использования
 
 ![Use Case Diagram](diagrams/zoomarket.svg)
+
+## Sequence-диаграммы
+
+### Оформление заказа, оплата и получение
+![S1 Order Payment Delivery](diagrams/s1-order-payment-delivery.svg)
