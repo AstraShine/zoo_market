@@ -110,4 +110,4 @@
 ## Sequence-диаграммы
 
 ### Оформление заказа, оплата и получение
-![S1 Order Payment Delivery](diagrams/s1-order-payment-delivery.svg)
+![S1 Order Payment Delivery](diagrams/S1-Order-Payment-Delivery.svg)
