@@ -5,7 +5,7 @@ LAYOUT_WITH_LEGEND()
 skinparam backgroundColor #FAFAFA
 skinparam shadowing false
 
-title <b>ZooMarket — C2: Containers</b>\n<size:11><i>Крупные блоки внутри системы и их взаимодействие</i></size>
+title <b>ZooMarket — C2: Containers</b>\n<size:11></size>
 
 Person(buyer, "Покупатель", "Пользуется сайтом")
 Person(staff, "Сотрудник магазина", "Работает с заказами самовывоза")
