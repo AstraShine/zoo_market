@@ -127,12 +127,5 @@
 
 ## OpenAPI
 [![Open in Swagger Editor](https://img.shields.io/badge/Swagger-Editor-85EA2D?logo=swagger&logoColor=black)](https://jdegre.github.io/editor/?url=https://raw.githubusercontent.com/AstraShine/zoo_market/main/api/openapi.yaml)
-![OpenAPI](api/openapi.yaml)
 
-## C4-диаграммы
 
-### C1: Контекст
-![C1 System Context](diagrams/C1_System_Context.svg)
-
-### C2: Контейнеры
-![C2 Containers](diagrams/C2_Containers.svg)
