@@ -123,4 +123,4 @@
 ![DPMN: Placing an order](diagrams/bpmn/placing_an_order.svg)
 
 ## ER-диаграмма (DBML)
-![DB Schema](diagrams/db-schema.svg)
+![DB Schema](diagrams/ERD.png)
