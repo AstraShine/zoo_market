@@ -18,7 +18,10 @@ jobs:
 
       - name: Generate SVG
         run: |
-          docker run --rm -v "$PWD/diagrams:/data" plantuml/plantuml -tsvg /data/*.puml
+          docker run --rm \
+            --user "$(id -u):$(id -g)" \
+            -v "$PWD/diagrams:/data" \
+            plantuml/plantuml -tsvg /data/*.puml
 
       - name: Commit generated files
         uses: stefanzweifel/git-auto-commit-action@v5
