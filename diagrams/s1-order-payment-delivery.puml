@@ -28,6 +28,7 @@ title <b>ZooMarket — S1: Оформление заказа, оплата и п
 actor "Покупатель" as Buyer #E8F4FD
 participant "Веб-сайт\nZooMarket" as Web #FFFFFF
 participant "Сервис\nзаказов" as OrderSvc #FFFFFF
+participant "Сервис\nпрофиля" as ProfileSvc #FFFFFF
 participant "Сервис\nоплаты" as PaySvc #FFFFFF
 participant "Сервис\nдоставки" as DelSvc #FFFFFF
 database "1С\n(каталог и остатки)" as OneC #FEF9E7
