@@ -1,0 +1,68 @@
+@startuml C2_Containers
+!includeurl https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+
+LAYOUT_WITH_LEGEND()
+skinparam backgroundColor #FAFAFA
+skinparam shadowing false
+
+title <b>ZooMarket — C2: Containers</b>\n<size:11><i>Крупные блоки внутри системы и их взаимодействие</i></size>
+
+Person(buyer, "Покупатель", "Пользуется сайтом")
+Person(staff, "Сотрудник магазина", "Работает с заказами самовывоза")
+
+System_Boundary(zoo, "ZooMarket") {
+    Container(web, "Web SPA", "React", "Интерфейс покупателя")
+    Container(gateway, "API Gateway", "Nginx / Kong", "Точка входа, маршрутизация,\nавторизация")
+
+    Container(catalog, "Сервис каталога", "Backend", "Товары, категории, поиск")
+    Container(orders, "Сервис заказов", "Backend", "Корзина, заказы, статусы")
+    Container(payment, "Сервис оплаты", "Backend", "Платёжные сессии, вебхуки")
+    Container(profile, "Сервис профиля", "Backend", "Пользователи, адреса,\nизбранное, лояльность")
+    Container(recs, "Сервис рекомендаций", "Backend", "Расчёт рекомендаций")
+    Container(notify_svc, "Сервис уведомлений", "Backend", "SMS и push")
+    Container(delivery, "Сервис доставки", "Backend", "Интеграция с курьеркой")
+
+    ContainerDb(db, "PostgreSQL", "PostgreSQL", "Основные данные:\nпользователи, товары, заказы")
+    ContainerDb(events, "Хранилище действий", "ClickHouse / PostgreSQL", "Лайки, просмотры,\nпокупки для рекомендаций")
+    ContainerDb(cache, "Кэш и сессии", "Redis", "Кэш каталога, сессии")
+}
+
+System_Ext(onec, "1С", "Каталог, остатки, магазины")
+System_Ext(bank, "Банк (эквайринг)", "Онлайн-оплата")
+System_Ext(courier, "Курьерская служба", "Доставка")
+System_Ext(notify_ext, "SMS / Push-шлюз", "Канал уведомлений")
+
+Rel(buyer, web, "Открывает сайт", "HTTPS")
+Rel(staff, web, "Работает с заказами", "HTTPS")
+
+Rel(web, gateway, "Запросы к API", "HTTPS / JSON")
+Rel(gateway, catalog, "Маршрутизация")
+Rel(gateway, orders, "Маршрутизация")
+Rel(gateway, payment, "Маршрутизация")
+Rel(gateway, profile, "Маршрутизация")
+Rel(gateway, recs, "Маршрутизация")
+
+Rel(catalog, db, "Читает/пишет", "SQL")
+Rel(catalog, cache, "Кэширует", "Redis")
+Rel(catalog, onec, "Получает каталог и остатки", "API / выгрузка")
+
+Rel(orders, db, "Читает/пишет", "SQL")
+Rel(orders, payment, "Инициирует оплату")
+Rel(orders, delivery, "Передаёт заказ на доставку")
+Rel(orders, notify_svc, "Отправляет уведомления")
+Rel(orders, onec, "Резервирует товары, отправляет заказы", "API")
+
+Rel(payment, bank, "Создаёт платёжную сессию", "API")
+Rel(payment, orders, "Сообщает результат оплаты", "Webhook")
+
+Rel(profile, db, "Читает/пишет", "SQL")
+Rel(profile, cache, "Хранит сессии", "Redis")
+
+Rel(recs, events, "Читает историю действий", "SQL")
+Rel(recs, db, "Читает товары", "SQL")
+Rel(catalog, events, "Пишет действия (просмотры)", "Асинхронно")
+
+Rel(notify_svc, notify_ext, "Отправляет SMS/push", "API")
+Rel(delivery, courier, "Создаёт доставку, получает трекинг", "API")
+
+@enduml
