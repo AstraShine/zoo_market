@@ -1,0 +1,27 @@
+name: Generate PlantUML diagrams
+
+on:
+  push:
+    paths:
+      - 'diagrams/**.puml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Generate SVG
+        run: |
+          docker run --rm -v "$PWD/diagrams:/data" plantuml/plantuml -tsvg /data/*.puml
+
+      - name: Commit generated files
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "chore: regenerate PlantUML diagrams"
+          file_pattern: "diagrams/*.svg"
