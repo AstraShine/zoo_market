@@ -117,4 +117,7 @@
 ## BPMN
 
 ### Размещение объявления о продаже животного
-![DPMN Listing Placement](diagrams/bpmn/listing_placement.svg)
+![DPMN: Listing Placement](diagrams/bpmn/listing_placement.svg)
+
+### Оформление и оплата заказа
+![DPMN: Placing an order](diagrams/bpmn/placing_an_order.svg)
