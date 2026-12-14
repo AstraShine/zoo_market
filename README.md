@@ -126,7 +126,7 @@
 ![DB Schema](diagrams/ERD.png)
 
 ## OpenAPI
-[![Open in Swagger Editor](https://img.shields.io/badge/Swagger-Editor-85EA2D?logo=swagger&logoColor=black)](https://editor.swagger.io/?url=https://raw.githubusercontent.com/AstraShine/zoo_market/main/api/openapi.yaml)
+![OpenAPI](api/openapi.yaml)
 
 ## C4-диаграммы
 
