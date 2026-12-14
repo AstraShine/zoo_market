@@ -5,7 +5,7 @@ LAYOUT_WITH_LEGEND()
 skinparam backgroundColor #FAFAFA
 skinparam shadowing false
 
-title <b>ZooMarket — C1: System Context</b>\n<size:11><i>Кто пользуется системой и с какими внешними системами она взаимодействует</i></size>
+title <b>ZooMarket — C1: System Context</b>\n<size:11></size>
 
 Person(buyer, "Покупатель", "Ищет товары, оформляет и оплачивает заказы")
 Person(breeder, "Заводчик", "Размещает объявления о продаже животных")
