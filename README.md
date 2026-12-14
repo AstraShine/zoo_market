@@ -135,4 +135,35 @@
 
 ---
 
+## Диаграмма вариантов использования
+![Use Case Diagram](diagrams/zoomarket.svg)
 
+## Sequence-диаграммы
+
+### Оформление заказа, оплата и получение
+![S1 Order Payment Delivery](diagrams/S1_Order_Payment_Delivery.svg)
+
+### Каталог, поиск и рекомендации
+![S2 Catalog Search Recommendations](diagrams/S2_Catalog_Search_Recommendations.svg)
+
+## Бизнес-процессы (BPMN)
+
+### Размещение объявления о продаже животного
+![DPMN: Listing Placement](diagrams/bpmn/listing_placement.svg)
+
+### Оформление и оплата заказа
+![DPMN: Placing an order](diagrams/bpmn/placing_an_order.svg)
+
+## ER-диаграмма (DBML)
+![DB Schema](diagrams/ERD.png)
+
+## OpenAPI
+[![Open in Swagger Editor](https://img.shields.io/badge/Swagger-Editor-85EA2D?logo=swagger&logoColor=black)](https://jdegre.github.io/editor/?url=https://raw.githubusercontent.com/AstraShine/zoo_market/main/api/openapi.yaml)
+
+## C4-диаграммы
+
+### C1: Контекст
+![C1 System Context](diagrams/C1_System_Context.svg)
+
+### C2: Контейнеры
+![C2 Containers](diagrams/C2_Containers.svg)
