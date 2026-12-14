@@ -124,3 +124,6 @@
 
 ## ER-диаграмма (DBML)
 ![DB Schema](diagrams/ERD.png)
+
+## OpenAPI
+[![Open in Swagger Editor](https://img.shields.io/badge/Swagger-Editor-85EA2D?logo=swagger&logoColor=black)](https://editor.swagger.io/?url=https://raw.githubusercontent.com/USER/REPO/main/api/openapi.yaml)
