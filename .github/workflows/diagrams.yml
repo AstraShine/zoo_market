@@ -1,9 +1,11 @@
-name: Generate PlantUML diagrams
+name: Generate diagrams
 
 on:
   push:
     paths:
       - 'diagrams/**.puml'
+      - 'diagrams/**.dbml'
+      - '.github/workflows/plantuml.yml'
   workflow_dispatch:
 
 permissions:
@@ -16,15 +18,25 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Generate SVG
+      - name: Generate PlantUML SVG
         run: |
           docker run --rm \
             --user "$(id -u):$(id -g)" \
             -v "$PWD/diagrams:/data" \
             plantuml/plantuml -tsvg /data/*.puml
 
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Generate DBML SVG
+        run: |
+          npx --yes @dbml/cli@latest dbml2svg diagrams/db-schema.dbml -o diagrams/db-schema.svg
+
       - name: Commit generated files
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
-          commit_message: "chore: regenerate PlantUML diagrams"
-          file_pattern: "diagrams/*.svg"
+          commit_message: "chore: regenerate diagrams"
+          file_pattern: |
+            diagrams/*.svg
