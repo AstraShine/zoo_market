@@ -1,0 +1,155 @@
+@startuml S2_Catalog_Search_Recommendations
+!theme plain
+skinparam backgroundColor #FAFAFA
+skinparam sequence {
+    ArrowColor #2C3E50
+    ArrowThickness 1.5
+    LifeLineBorderColor #7F8C8D
+    LifeLineBackgroundColor #ECF0F1
+    ParticipantBorderColor #2C3E50
+    ParticipantBackgroundColor #FFFFFF
+    ParticipantFontColor #2C3E50
+    ActorBorderColor #2C3E50
+    ActorBackgroundColor #FFFFFF
+    ActorFontColor #2C3E50
+    GroupBorderColor #95A5A6
+    GroupBackgroundColor #F8F9F9
+    GroupHeaderFontColor #2C3E50
+    DividerBackgroundColor #ECF0F1
+    DividerBorderColor #BDC3C7
+}
+skinparam linetype ortho
+skinparam defaultTextAlignment center
+skinparam roundCorner 8
+skinparam shadowing false
+
+title <b>ZooMarket — S2: Каталог, поиск и рекомендации</b>\n<size:11><i>Сценарий: покупатель ищет и просматривает товары, система фиксирует действия и формирует рекомендации</i></size>
+
+actor "Покупатель" as Buyer #E8F4FD
+participant "Веб-сайт\nZooMarket" as Web #FFFFFF
+participant "Сервис\nкаталога" as CatalogSvc #FFFFFF
+participant "Сервис\nпоиска" as SearchSvc #FFFFFF
+participant "Сервис\nрекомендаций" as RecSvc #FFFFFF
+database "Хранилище\nдействий" as Events #F5EEF8
+database "1С\n(каталог и остатки)" as OneC #FEF9E7
+
+== 1. Открытие каталога ==
+
+Buyer -> Web : Открыть каталог
+activate Web
+
+Web -> CatalogSvc : Запросить категории и товары
+activate CatalogSvc
+
+CatalogSvc -> OneC : Получить актуальный каталог\n(цены, остатки)
+activate OneC
+OneC --> CatalogSvc : Каталог и остатки
+deactivate OneC
+
+CatalogSvc --> Web : Список категорий и товаров
+deactivate CatalogSvc
+
+Web --> Buyer : Показать каталог
+deactivate Web
+
+== 2. Поиск товаров ==
+
+Buyer -> Web : Ввести поисковый запрос
+activate Web
+
+Web -> SearchSvc : Выполнить поиск\n(запрос, фильтры)
+activate SearchSvc
+
+SearchSvc -> CatalogSvc : Запросить товары по фильтрам
+activate CatalogSvc
+CatalogSvc --> SearchSvc : Найденные товары
+deactivate CatalogSvc
+
+SearchSvc --> Web : Результаты поиска
+deactivate SearchSvc
+
+Web -> Events : Зафиксировать действие\n(поиск: запрос)
+activate Events
+Events --> Web : Событие сохранено
+deactivate Events
+
+Web --> Buyer : Показать результаты поиска
+deactivate Web
+
+== 3. Просмотр товара и рекомендации ==
+
+Buyer -> Web : Открыть карточку товара
+activate Web
+
+Web -> CatalogSvc : Получить карточку товара
+activate CatalogSvc
+CatalogSvc --> Web : Данные товара
+deactivate CatalogSvc
+
+Web -> Events : Зафиксировать действие\n(просмотр товара)
+activate Events
+Events --> Web : Событие сохранено
+deactivate Events
+
+Web -> RecSvc : Запросить рекомендации\n(для текущего товара)
+activate RecSvc
+
+RecSvc -> Events : Получить историю действий\nпользователя
+activate Events
+Events --> RecSvc : История действий
+deactivate Events
+
+RecSvc -> CatalogSvc : Запросить данные\nрекомендованных товаров
+activate CatalogSvc
+CatalogSvc --> RecSvc : Товары для рекомендаций
+deactivate CatalogSvc
+
+RecSvc --> Web : Список рекомендованных товаров
+deactivate RecSvc
+
+Web --> Buyer : Показать карточку товара\nи блок «Вам может понравиться»
+deactivate Web
+
+== 4. Добавление в избранное ==
+
+Buyer -> Web : Нажать «В избранное»
+activate Web
+
+Web -> Events : Зафиксировать действие\n(лайк товара)
+activate Events
+Events --> Web : Событие сохранено
+deactivate Events
+
+Web -> RecSvc : Обновить рекомендации\n(по новому лайку)
+activate RecSvc
+RecSvc --> Web : Рекомендации обновлены
+deactivate RecSvc
+
+Web --> Buyer : Товар добавлен в избранное
+deactivate Web
+
+== 5. Персональные рекомендации ==
+
+Buyer -> Web : Открыть раздел «Рекомендации»
+activate Web
+
+Web -> RecSvc : Запросить персональные рекомендации
+activate RecSvc
+
+RecSvc -> Events : Получить историю действий\n(покупки, лайки, просмотры)
+activate Events
+Events --> RecSvc : История действий
+deactivate Events
+
+RecSvc -> CatalogSvc : Запросить данные\nрекомендованных товаров
+activate CatalogSvc
+CatalogSvc --> RecSvc : Товары для рекомендаций
+deactivate CatalogSvc
+
+RecSvc --> Web : Персональные рекомендации
+deactivate RecSvc
+
+Web --> Buyer : Показать персональные рекомендации
+deactivate Web
+
+@enduml
