@@ -1,0 +1,264 @@
+@startuml S1_Order_Payment_Delivery
+!theme plain
+skinparam backgroundColor #FAFAFA
+skinparam sequence {
+    ArrowColor #2C3E50
+    ArrowThickness 1.5
+    LifeLineBorderColor #7F8C8D
+    LifeLineBackgroundColor #ECF0F1
+    ParticipantBorderColor #2C3E50
+    ParticipantBackgroundColor #FFFFFF
+    ParticipantFontColor #2C3E50
+    ActorBorderColor #2C3E50
+    ActorBackgroundColor #FFFFFF
+    ActorFontColor #2C3E50
+    GroupBorderColor #95A5A6
+    GroupBackgroundColor #F8F9F9
+    GroupHeaderFontColor #2C3E50
+    DividerBackgroundColor #ECF0F1
+    DividerBorderColor #BDC3C7
+}
+skinparam linetype ortho
+skinparam defaultTextAlignment center
+skinparam roundCorner 8
+skinparam shadowing false
+
+title <b>ZooMarket — S1: Оформление заказа, оплата и получение</b>\n<size:11><i>Сценарий: покупатель оформляет заказ, оплачивает онлайн, получает самовывозом или курьером</i></size>
+
+actor "Покупатель" as Buyer #E8F4FD
+participant "Веб-сайт\nZooMarket" as Web #FFFFFF
+participant "Сервис\nзаказов" as OrderSvc #FFFFFF
+participant "Сервис\nоплаты" as PaySvc #FFFFFF
+participant "Сервис\nдоставки" as DelSvc #FFFFFF
+database "1С\n(каталог и остатки)" as OneC #FEF9E7
+participant "Банк\n(эквайринг)" as Bank #FEF9E7
+participant "Курьерская\nслужба" as Courier #FEF9E7
+participant "Сервис\nуведомлений" as Notify #FFFFFF
+
+== 1. Корзина и оформление ==
+
+Buyer -> Web : Открыть корзину
+activate Web
+
+Web -> OrderSvc : Получить состав корзины
+activate OrderSvc
+OrderSvc --> Web : Товары, цены, доступность
+deactivate OrderSvc
+
+Web --> Buyer : Показать корзину
+deactivate Web
+
+Buyer -> Web : Нажать «Оформить заказ»
+activate Web
+
+Web -> Web : Проверить авторизацию\n(идентификация по телефону)
+
+alt Клиент не авторизован
+    Web --> Buyer : Запросить номер телефона
+    Buyer -> Web : Ввести номер телефона
+    Web -> Notify : Отправить SMS с кодом
+    activate Notify
+    Notify --> Web : Код отправлен
+    deactivate Notify
+    Web --> Buyer : Запросить код из SMS
+    Buyer -> Web : Ввести код
+    Web -> Web : Подтвердить номер\n(создать/найти клиента)
+end
+
+Web -> OrderSvc : Создать черновик заказа
+activate OrderSvc
+
+OrderSvc -> OneC : Проверить остатки по позициям
+activate OneC
+OneC --> OrderSvc : Остатки актуальны
+deactivate OneC
+
+OrderSvc --> Web : Черновик заказа создан
+deactivate OrderSvc
+
+== 2. Выбор способа получения ==
+
+Web --> Buyer : Предложить способ получения
+Buyer -> Web : Выбрать способ получения
+
+alt Самовывоз
+    Web -> ProfileSvc : Получить сохранённый магазин\nиз профиля
+    activate ProfileSvc
+    ProfileSvc --> Web : Сохранённый магазин\n(или пусто)
+    deactivate ProfileSvc
+
+    alt Магазин есть в профиле
+        Web --> Buyer : Показать сохранённый магазин\nи предложить изменить
+        Buyer -> Web : Подтвердить или выбрать другой
+
+        opt Выбран другой магазин
+            Web --> Buyer : Показать список магазинов
+            Buyer -> Web : Выбрать магазин
+            Web -> ProfileSvc : Обновить магазин в профиле\n(если «запомнить»)
+            activate ProfileSvc
+            ProfileSvc --> Web : Профиль обновлён
+            deactivate ProfileSvc
+        end
+    else Магазина нет в профиле
+        Web --> Buyer : Показать список магазинов
+        Buyer -> Web : Выбрать магазин
+        Web -> ProfileSvc : Сохранить магазин в профиль\n(если «запомнить»)
+        activate ProfileSvc
+        ProfileSvc --> Web : Профиль обновлён
+        deactivate ProfileSvc
+    end
+
+    Web -> OrderSvc : Указать самовывоз\n(магазин из профиля или выбранный)
+    activate OrderSvc
+    OrderSvc --> Web : Способ получения сохранён
+    deactivate OrderSvc
+
+else Доставка курьером
+    Web -> ProfileSvc : Получить сохранённый адрес\nиз профиля
+    activate ProfileSvc
+    ProfileSvc --> Web : Сохранённый адрес\n(или пусто)
+    deactivate ProfileSvc
+
+    alt Адрес есть в профиле
+        Web --> Buyer : Показать сохранённый адрес\nи предложить изменить
+        Buyer -> Web : Подтвердить или ввести другой
+
+        opt Введён другой адрес
+            Web --> Buyer : Запросить адрес доставки
+            Buyer -> Web : Ввести адрес
+            Web -> ProfileSvc : Обновить адрес в профиле\n(если «запомнить»)
+            activate ProfileSvc
+            ProfileSvc --> Web : Профиль обновлён
+            deactivate ProfileSvc
+        end
+    else Адреса нет в профиле
+        Web --> Buyer : Запросить адрес доставки
+        Buyer -> Web : Ввести адрес
+        Web -> ProfileSvc : Сохранить адрес в профиль\n(если «запомнить»)
+        activate ProfileSvc
+        ProfileSvc --> Web : Профиль обновлён
+        deactivate ProfileSvc
+    end
+
+    Web -> DelSvc : Рассчитать стоимость и срок доставки
+    activate DelSvc
+    DelSvc -> Courier : Запрос тарифа по адресу
+    activate Courier
+    Courier --> DelSvc : Тариф и срок
+    deactivate Courier
+    DelSvc --> Web : Стоимость и срок доставки
+    deactivate DelSvc
+    Web --> Buyer : Показать стоимость доставки
+    Buyer -> Web : Подтвердить адрес
+    Web -> OrderSvc : Указать доставку\n(адрес, тариф, срок)
+    activate OrderSvc
+    OrderSvc --> Web : Способ получения сохранён
+    deactivate OrderSvc
+end
+
+== 3. Онлайн-оплата ==
+
+Web --> Buyer : Показать итоговую сумму
+Buyer -> Web : Нажать «Оплатить онлайн»
+
+Web -> PaySvc : Инициировать платёж\n(сумма, номер заказа)
+activate PaySvc
+
+PaySvc -> Bank : Создать платёжную сессию
+activate Bank
+Bank --> PaySvc : Ссылка на платёжную форму
+deactivate Bank
+
+PaySvc --> Web : Ссылка на оплату
+deactivate PaySvc
+
+Web --> Buyer : Перенаправить на платёжную форму
+Buyer -> Bank : Ввести платёжные данные
+activate Bank
+
+alt Оплата успешна
+    Bank --> Buyer : Платёж подтверждён
+    Bank -> PaySvc : Вебхук: платёж успешен
+    activate PaySvc
+    PaySvc -> OrderSvc : Подтвердить оплату заказа
+    activate OrderSvc
+    OrderSvc -> OneC : Зарезервировать товары
+    activate OneC
+    OneC --> OrderSvc : Товары зарезервированы
+    deactivate OneC
+    OrderSvc --> PaySvc : Заказ переведён в статус «Оплачен»
+    deactivate OrderSvc
+    PaySvc --> Bank : Подтверждение получено
+    deactivate PaySvc
+    deactivate Bank
+
+    == 4. Передача заказа в доставку ==
+
+    alt Самовывоз
+        OrderSvc -> OneC : Отправить заказ в магазин\n(самовывоз)
+        activate OneC
+        OneC --> OrderSvc : Заказ принят магазином
+        deactivate OneC
+    else Доставка курьером
+        OrderSvc -> DelSvc : Передать заказ курьеру\n(адрес, состав)
+        activate DelSvc
+        DelSvc -> Courier : Создать заказ на доставку
+        activate Courier
+        Courier --> DelSvc : Номер трекинга
+        deactivate Courier
+        DelSvc --> OrderSvc : Заказ передан курьеру\n(трекинг)
+        deactivate DelSvc
+    end
+
+    OrderSvc -> Notify : Отправить уведомление\n(«Заказ оплачен»)
+    activate Notify
+    Notify --> Buyer : Push/SMS: заказ оплачен\nномер заказа, способ получения
+    deactivate Notify
+
+    Web --> Buyer : Страница «Спасибо за заказ»
+
+else Оплата отклонена
+    Bank --> Buyer : Платёж отклонён
+    Bank -> PaySvc : Вебхук: платёж отклонён
+    activate PaySvc
+    PaySvc -> OrderSvc : Отменить оплату заказа
+    activate OrderSvc
+    OrderSvc -> OneC : Снять резерв (если был)
+    activate OneC
+    OneC --> OrderSvc : Резерв снят
+    deactivate OneC
+    OrderSvc --> PaySvc : Заказ в статусе «Ожидает оплаты»
+    deactivate OrderSvc
+    PaySvc --> Bank : Подтверждение получено
+    deactivate PaySvc
+    deactivate Bank
+    Web --> Buyer : Сообщение об ошибке оплаты\nпредложить повторить
+end
+
+deactivate Web
+
+== 5. Получение товара ==
+
+alt Самовывоз
+    Buyer -> OneC : Прийти в магазин
+    OneC --> Buyer : Выдать заказ по номеру
+else Доставка курьером
+    Courier -> Buyer : Доставить заказ
+    activate Courier
+    Buyer -> Courier : Подтвердить получение
+    Courier -> DelSvc : Статус «Доставлен»
+    activate DelSvc
+    DelSvc -> OrderSvc : Обновить статус заказа
+    activate OrderSvc
+    OrderSvc -> Notify : Уведомить о доставке
+    activate Notify
+    Notify --> Buyer : Push/SMS: заказ доставлен
+    deactivate Notify
+    OrderSvc --> DelSvc : Статус обновлён
+    deactivate OrderSvc
+    DelSvc --> Courier : Подтверждение
+    deactivate DelSvc
+    deactivate Courier
+end
+
+@enduml
