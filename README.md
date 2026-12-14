@@ -113,3 +113,8 @@
 
 ### Каталог, поиск и рекомендации
 ![S2 Catalog Search Recommendations](diagrams/S2_Catalog_Search_Recommendations.svg)
+
+## BPMN
+
+### Размещение объявления о продаже животного
+![DPMN Listing Placement](diagrams/bpmn/listing_placement.svg)
