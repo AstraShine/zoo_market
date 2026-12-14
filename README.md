@@ -114,10 +114,13 @@
 ### Каталог, поиск и рекомендации
 ![S2 Catalog Search Recommendations](diagrams/S2_Catalog_Search_Recommendations.svg)
 
-## BPMN
+## Бизнес-процессы (BPMN)
 
 ### Размещение объявления о продаже животного
 ![DPMN: Listing Placement](diagrams/bpmn/listing_placement.svg)
 
 ### Оформление и оплата заказа
 ![DPMN: Placing an order](diagrams/bpmn/placing_an_order.svg)
+
+## ER-диаграмма (DBML)
+![DB Schema](diagrams/db-schema.svg)
