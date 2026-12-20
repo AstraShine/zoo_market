@@ -1,0 +1,109 @@
+@startuml S1_2_DeliveryChoice
+!theme plain
+skinparam backgroundColor #FAFAFA
+skinparam sequence {
+    ArrowColor #2C3E50
+    ArrowThickness 1.5
+    LifeLineBorderColor #7F8C8D
+    LifeLineBackgroundColor #ECF0F1
+    ParticipantBorderColor #2C3E50
+    ParticipantBackgroundColor #FFFFFF
+    ParticipantFontColor #2C3E50
+    ActorBorderColor #2C3E50
+    ActorBackgroundColor #FFFFFF
+    ActorFontColor #2C3E50
+    GroupBorderColor #95A5A6
+    GroupBackgroundColor #F8F9F9
+    GroupHeaderFontColor #2C3E50
+}
+skinparam linetype ortho
+skinparam defaultTextAlignment center
+skinparam roundCorner 8
+skinparam shadowing false
+
+title <b>S1_2_DeliveryChoice: Выбор способа получения</b>\n<size:11><i>Самовывоз или доставка курьером</i></size>
+
+actor "Покупатель" as Buyer #E8F4FD
+participant "Веб-сайт\nZooMarket" as Web #FFFFFF
+participant "Сервис\nпрофиля" as ProfileSvc #FFFFFF
+participant "Сервис\nзаказов" as OrderSvc #FFFFFF
+participant "Сервис\nдоставки" as DelSvc #FFFFFF
+participant "Курьерская\nслужба" as Courier #FEF9E7
+
+alt Самовывоз
+    Web -> ProfileSvc : Получить сохранённый магазин\nиз профиля
+    activate ProfileSvc
+    ProfileSvc --> Web : Сохранённый магазин\n(или пусто)
+    deactivate ProfileSvc
+
+    alt Магазин есть в профиле
+        Web --> Buyer : Показать сохранённый магазин\nи предложить изменить
+        Buyer -> Web : Подтвердить или выбрать другой
+
+        opt Выбран другой магазин
+            Web --> Buyer : Показать список магазинов
+            Buyer -> Web : Выбрать магазин
+            Web -> ProfileSvc : Обновить магазин в профиле\n(если «запомнить»)
+            activate ProfileSvc
+            ProfileSvc --> Web : Профиль обновлён
+            deactivate ProfileSvc
+        end
+    else Магазина нет в профиле
+        Web --> Buyer : Показать список магазинов
+        Buyer -> Web : Выбрать магазин
+        Web -> ProfileSvc : Сохранить магазин в профиль\n(если «запомнить»)
+        activate ProfileSvc
+        ProfileSvc --> Web : Профиль обновлён
+        deactivate ProfileSvc
+    end
+
+    Web -> OrderSvc : Указать самовывоз\n(магазин из профиля или выбранный)
+    activate OrderSvc
+    OrderSvc --> Web : Способ получения сохранён
+    deactivate OrderSvc
+
+else Доставка курьером
+    Web -> ProfileSvc : Получить сохранённый адрес\nиз профиля
+    activate ProfileSvc
+    ProfileSvc --> Web : Сохранённый адрес\n(или пусто)
+    deactivate ProfileSvc
+
+    alt Адрес есть в профиле
+        Web --> Buyer : Показать сохранённый адрес\nи предложить изменить
+        Buyer -> Web : Подтвердить или ввести другой
+
+        opt Введён другой адрес
+            Web --> Buyer : Запросить адрес доставки
+            Buyer -> Web : Ввести адрес
+            Web -> ProfileSvc : Обновить адрес в профиле\n(если «запомнить»)
+            activate ProfileSvc
+            ProfileSvc --> Web : Профиль обновлён
+            deactivate ProfileSvc
+        end
+    else Адреса нет в профиле
+        Web --> Buyer : Запросить адрес доставки
+        Buyer -> Web : Ввести адрес
+        Web -> ProfileSvc : Сохранить адрес в профиль\n(если «запомнить»)
+        activate ProfileSvc
+        ProfileSvc --> Web : Профиль обновлён
+        deactivate ProfileSvc
+    end
+
+    Web -> DelSvc : Рассчитать стоимость и срок доставки
+    activate DelSvc
+    DelSvc -> Courier : Запрос тарифа по адресу
+    activate Courier
+    Courier --> DelSvc : Тариф и срок
+    deactivate Courier
+    DelSvc --> Web : Стоимость и срок доставки
+    deactivate DelSvc
+
+    Web --> Buyer : Показать стоимость доставки
+    Buyer -> Web : Подтвердить адрес
+    Web -> OrderSvc : Указать доставку\n(адрес, тариф, срок)
+    activate OrderSvc
+    OrderSvc --> Web : Способ получения сохранён
+    deactivate OrderSvc
+end
+
+@enduml
