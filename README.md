@@ -141,7 +141,20 @@
 ## Sequence-диаграммы
 
 ### Оформление заказа, оплата и получение
-![S1 Order Payment Delivery](diagrams/S1_Order_Payment_Delivery.svg)
+#### 1. Основной сценарий
+![S1 Order Payment Delivery: Main](diagrams/S1_Main.svg)
+
+#### 2. Выбор способа получения
+![S1 Order Payment Delivery: Auth](diagrams/S1_1_Auth.svg)
+
+#### 3. Авторизация
+![S1 Order Payment Delivery: DeliveryChoice](diagrams/S1_2_DeliveryChoice.svg)
+
+#### 4. Онлайн-оплата заказа
+![S1 Order Payment Delivery: Payment](diagrams/S1_3_Payment.svg)
+
+#### 5. Передача заказа в доставку и получение товара
+![S1 Order Payment Delivery: Fulfillment](diagrams/S1_4_Fulfillment.svg)
 
 ### Каталог, поиск и рекомендации
 ![S2 Catalog Search Recommendations](diagrams/S2_Catalog_Search_Recommendations.svg)
