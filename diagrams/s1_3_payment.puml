@@ -1,0 +1,81 @@
+@startuml S1_3_Payment
+!theme plain
+skinparam backgroundColor #FAFAFA
+skinparam sequence {
+    ArrowColor #2C3E50
+    ArrowThickness 1.5
+    LifeLineBorderColor #7F8C8D
+    LifeLineBackgroundColor #ECF0F1
+    ParticipantBorderColor #2C3E50
+    ParticipantBackgroundColor #FFFFFF
+    ParticipantFontColor #2C3E50
+    ActorBorderColor #2C3E50
+    ActorBackgroundColor #FFFFFF
+    ActorFontColor #2C3E50
+    GroupBorderColor #95A5A6
+    GroupBackgroundColor #F8F9F9
+    GroupHeaderFontColor #2C3E50
+}
+skinparam linetype ortho
+skinparam defaultTextAlignment center
+skinparam roundCorner 8
+skinparam shadowing false
+
+title <b>S1_3_Payment — Онлайн-оплата заказа</b>\n<size:11><i>Успешная оплата и отказ</i></size>
+
+actor "Покупатель" as Buyer #E8F4FD
+participant "Веб-сайт\nZooMarket" as Web #FFFFFF
+participant "Сервис\nзаказов" as OrderSvc #FFFFFF
+participant "Сервис\nоплаты" as PaySvc #FFFFFF
+database "1С\n(каталог и остатки)" as OneC #FEF9E7
+participant "Банк\n(эквайринг)" as Bank #FEF9E7
+
+Web -> PaySvc : Инициировать платёж\n(сумма, номер заказа)
+activate PaySvc
+
+PaySvc -> Bank : Создать платёжную сессию
+activate Bank
+Bank --> PaySvc : Ссылка на платёжную форму
+deactivate Bank
+
+PaySvc --> Web : Ссылка на оплату
+deactivate PaySvc
+
+Web --> Buyer : Перенаправить на платёжную форму
+Buyer -> Bank : Ввести платёжные данные
+activate Bank
+
+alt Оплата успешна
+    Bank --> Buyer : Платёж подтверждён
+    Bank -> PaySvc : Вебхук: платёж успешен
+    activate PaySvc
+    PaySvc -> OrderSvc : Подтвердить оплату заказа
+    activate OrderSvc
+    OrderSvc -> OneC : Зарезервировать товары
+    activate OneC
+    OneC --> OrderSvc : Товары зарезервированы
+    deactivate OneC
+    OrderSvc --> PaySvc : Заказ переведён в статус «Оплачен»
+    deactivate OrderSvc
+    PaySvc --> Bank : Подтверждение получено
+    deactivate PaySvc
+    deactivate Bank
+
+else Оплата отклонена
+    Bank --> Buyer : Платёж отклонён
+    Bank -> PaySvc : Вебхук: платёж отклонён
+    activate PaySvc
+    PaySvc -> OrderSvc : Отменить оплату заказа
+    activate OrderSvc
+    OrderSvc -> OneC : Снять резерв (если был)
+    activate OneC
+    OneC --> OrderSvc : Резерв снят
+    deactivate OneC
+    OrderSvc --> PaySvc : Заказ в статусе «Ожидает оплаты»
+    deactivate OrderSvc
+    PaySvc --> Bank : Подтверждение получено
+    deactivate PaySvc
+    deactivate Bank
+end
+
+@enduml
