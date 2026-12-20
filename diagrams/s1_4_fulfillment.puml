@@ -1,0 +1,80 @@
+@startuml S1_4_Fulfillment
+!theme plain
+skinparam backgroundColor #FAFAFA
+skinparam sequence {
+    ArrowColor #2C3E50
+    ArrowThickness 1.5
+    LifeLineBorderColor #7F8C8D
+    LifeLineBackgroundColor #ECF0F1
+    ParticipantBorderColor #2C3E50
+    ParticipantBackgroundColor #FFFFFF
+    ParticipantFontColor #2C3E50
+    ActorBorderColor #2C3E50
+    ActorBackgroundColor #FFFFFF
+    ActorFontColor #2C3E50
+    GroupBorderColor #95A5A6
+    GroupBackgroundColor #F8F9F9
+    GroupHeaderFontColor #2C3E50
+}
+skinparam linetype ortho
+skinparam defaultTextAlignment center
+skinparam roundCorner 8
+skinparam shadowing false
+
+title <b>S1_4_Fulfillment: Передача заказа в доставку и получение товара</b>
+
+actor "Покупатель" as Buyer #E8F4FD
+participant "Сервис\nзаказов" as OrderSvc #FFFFFF
+participant "Сервис\nдоставки" as DelSvc #FFFFFF
+database "1С\n(каталог и остатки)" as OneC #FEF9E7
+participant "Курьерская\nслужба" as Courier #FEF9E7
+participant "Сервис\nуведомлений" as Notify #FFFFFF
+
+== Передача заказа в доставку ==
+
+alt Самовывоз
+    OrderSvc -> OneC : Отправить заказ в магазин\n(самовывоз)
+    activate OneC
+    OneC --> OrderSvc : Заказ принят магазином
+    deactivate OneC
+else Доставка курьером
+    OrderSvc -> DelSvc : Передать заказ курьеру\n(адрес, состав)
+    activate DelSvc
+    DelSvc -> Courier : Создать заказ на доставку
+    activate Courier
+    Courier --> DelSvc : Номер трекинга
+    deactivate Courier
+    DelSvc --> OrderSvc : Заказ передан курьеру\n(трекинг)
+    deactivate DelSvc
+end
+
+OrderSvc -> Notify : Отправить уведомление\n(«Заказ оплачен»)
+activate Notify
+Notify --> Buyer : Push/SMS: заказ оплачен\nномер заказа, способ получения
+deactivate Notify
+
+== Получение товара ==
+
+alt Самовывоз
+    Buyer -> OneC : Прийти в магазин
+    OneC --> Buyer : Выдать заказ по номеру
+else Доставка курьером
+    Courier -> Buyer : Доставить заказ
+    activate Courier
+    Buyer -> Courier : Подтвердить получение
+    Courier -> DelSvc : Статус «Доставлен»
+    activate DelSvc
+    DelSvc -> OrderSvc : Обновить статус заказа
+    activate OrderSvc
+    OrderSvc -> Notify : Уведомить о доставке
+    activate Notify
+    Notify --> Buyer : Push/SMS: заказ доставлен
+    deactivate Notify
+    OrderSvc --> DelSvc : Статус обновлён
+    deactivate OrderSvc
+    DelSvc --> Courier : Подтверждение
+    deactivate DelSvc
+    deactivate Courier
+end
+
+@enduml
