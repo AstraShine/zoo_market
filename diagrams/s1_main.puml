@@ -23,7 +23,7 @@ skinparam defaultTextAlignment center
 skinparam roundCorner 8
 skinparam shadowing false
 
-title <b>ZooMarket — S1: Оформление заказа, оплата и получение</b>\n<size:11><i>Основной сценарий</i></size>
+title <b>S1: Оформление заказа, оплата и получение</b>\n<size:11><i>Основной сценарий</i></size>
 
 actor "Покупатель" as Buyer #E8F4FD
 participant "Веб-сайт\nZooMarket" as Web #FFFFFF
