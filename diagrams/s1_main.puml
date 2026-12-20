@@ -1,0 +1,92 @@
+@startuml S1_Main
+!theme plain
+skinparam backgroundColor #FAFAFA
+skinparam sequence {
+    ArrowColor #2C3E50
+    ArrowThickness 1.5
+    LifeLineBorderColor #7F8C8D
+    LifeLineBackgroundColor #ECF0F1
+    ParticipantBorderColor #2C3E50
+    ParticipantBackgroundColor #FFFFFF
+    ParticipantFontColor #2C3E50
+    ActorBorderColor #2C3E50
+    ActorBackgroundColor #FFFFFF
+    ActorFontColor #2C3E50
+    GroupBorderColor #95A5A6
+    GroupBackgroundColor #F8F9F9
+    GroupHeaderFontColor #2C3E50
+    DividerBackgroundColor #ECF0F1
+    DividerBorderColor #BDC3C7
+}
+skinparam linetype ortho
+skinparam defaultTextAlignment center
+skinparam roundCorner 8
+skinparam shadowing false
+
+title <b>ZooMarket — S1: Оформление заказа, оплата и получение</b>\n<size:11><i>Основной сценарий</i></size>
+
+actor "Покупатель" as Buyer #E8F4FD
+participant "Веб-сайт\nZooMarket" as Web #FFFFFF
+participant "Сервис\nзаказов" as OrderSvc #FFFFFF
+participant "Сервис\nоплаты" as PaySvc #FFFFFF
+participant "Сервис\nдоставки" as DelSvc #FFFFFF
+database "1С\n(каталог и остатки)" as OneC #FEF9E7
+participant "Сервис\nуведомлений" as Notify #FFFFFF
+
+== 1. Корзина и оформление ==
+
+Buyer -> Web : Открыть корзину
+activate Web
+
+Web -> OrderSvc : Получить состав корзины
+activate OrderSvc
+OrderSvc --> Web : Товары, цены, доступность
+deactivate OrderSvc
+
+Web --> Buyer : Показать корзину
+
+Buyer -> Web : Нажать «Оформить заказ»
+
+ref over Web, Buyer : **S1_1_Auth**\nАвторизация по SMS\n(если клиент не авторизован)
+
+Web -> OrderSvc : Создать черновик заказа
+activate OrderSvc
+
+OrderSvc -> OneC : Проверить остатки по позициям
+activate OneC
+OneC --> OrderSvc : Остатки актуальны
+deactivate OneC
+
+OrderSvc --> Web : Черновик заказа создан
+deactivate OrderSvc
+
+== 2. Выбор способа получения ==
+
+Web --> Buyer : Предложить способ получения
+Buyer -> Web : Выбрать способ получения
+
+ref over Web, Buyer, OrderSvc, DelSvc : **S1_2_DeliveryChoice**\nВыбор способа получения:\nсамовывоз или курьер
+
+== 3. Онлайн-оплата ==
+
+Web --> Buyer : Показать итоговую сумму
+Buyer -> Web : Нажать «Оплатить онлайн»
+
+ref over Web, Buyer, OrderSvc, PaySvc, OneC : **S1_3_Payment**\nОнлайн-оплата заказа\n(успех / отказ)
+
+alt Оплата успешна
+    == 4. Передача заказа в доставку ==
+    ref over OrderSvc, DelSvc, Notify : **S1_4_Fulfillment**\nПередача заказа в доставку\nи уведомление клиента
+
+    Web --> Buyer : Страница «Спасибо за заказ»
+else Оплата отклонена
+    Web --> Buyer : Сообщение об ошибке оплаты\nпредложить повторить
+end
+
+deactivate Web
+
+== 5. Получение товара ==
+
+ref over Buyer, OrderSvc, DelSvc, Notify : **S1_4_Fulfillment**\nПолучение товара\n(самовывоз / курьер)
+
+@enduml
