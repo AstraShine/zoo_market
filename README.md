@@ -156,9 +156,6 @@
 #### 5. Передача заказа в доставку и получение товара
 ![S1 Order Payment Delivery: Fulfillment](diagrams/S1_4_Fulfillment.svg)
 
-### Каталог, поиск и рекомендации
-![S2 Catalog Search Recommendations](diagrams/S2_Catalog_Search_Recommendations.svg)
-
 ## Бизнес-процессы (BPMN)
 
 ### Размещение объявления о продаже животного
