@@ -1,0 +1,275 @@
+@startuml ZooMarket_USM
+!theme plain
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundCorner 6
+skinparam defaultTextAlignment center
+skinparam padding 8
+skinparam ArrowColor transparent
+skinparam ArrowThickness 0
+hide stereotype
+
+title <font color:#1B1B1B><b>ZooMarket — User Story Map</b></font>
+
+skinparam rectangle<<action>> {
+  BackgroundColor #455A64
+  BorderColor #263238
+  FontColor #FFFFFF
+  FontStyle bold
+}
+skinparam rectangle<<mvp>> {
+  BackgroundColor #E8F5E9
+  BorderColor #81C784
+  FontColor #1B5E20
+}
+skinparam rectangle<<release1>> {
+  BackgroundColor #FFF8E1
+  BorderColor #FFD54F
+  FontColor #5D4037
+}
+skinparam rectangle<<release2>> {
+  BackgroundColor #FFF3E0
+  BorderColor #FFB74D
+  FontColor #E65100
+}
+skinparam rectangle<<release3>> {
+  BackgroundColor #FFEBEE
+  BorderColor #EF5350
+  FontColor #B71C1C
+}
+skinparam rectangle<<longterm>> {
+  BackgroundColor #ECEFF1
+  BorderColor #90A4AE
+  FontColor #455A64
+}
+
+legend bottom left
+  |<b>Цвет</b> |<b>Релиз</b> |<b>Период</b> |
+  | <back:#E8F5E9>   🟩   </back> | MVP | 0–3 мес. |
+  | <back:#FFF8E1>   🟨   </back> | Первый релиз | 3–6 мес. |
+  | <back:#FFF3E0>   🟧   </back> | Второй релиз | 6–12 мес. |
+  | <back:#FFEBEE>   🟥   </back> | Третий релиз | 12–18 мес. |
+  | <back:#ECEFF1>   ⬜   </back> | Долгосрочная перспектива | 18–24 мес. |
+endlegend
+
+' ===== ДЕЙСТВИЯ =====
+rectangle "Установка" as A1 <<action>>
+rectangle "Регистрация\nи вход" as A2 <<action>>
+rectangle "Поиск\nтоваров" as A3 <<action>>
+rectangle "Карточка\nтовара" as A4 <<action>>
+rectangle "Корзина" as A5 <<action>>
+rectangle "Оформление\nзаказа" as A6 <<action>>
+rectangle "Онлайн-оплата" as A7 <<action>>
+rectangle "Получение\nзаказа" as A8 <<action>>
+rectangle "Профиль\nи лояльность" as A9 <<action>>
+rectangle "Избранное\nи рекомендации" as A10 <<action>>
+rectangle "Объявления\nо животных" as A11 <<action>>
+rectangle "Донаты\nприютам" as A14 <<action>>
+rectangle "Ветклиники" as A12 <<action>>
+rectangle "Услуги для\nживотных" as A13 <<action>>
+
+' ===== A1. Установка =====
+rectangle "Установка из\nмагазина приложений" as U1_1 <<mvp>>
+rectangle "Открытие сайта в\nвеб-браузере" as U1_2 <<mvp>>
+rectangle "Установка\nPWA-приложения" as U1_3 <<release1>>
+
+A1 -[hidden]-> U1_1
+U1_1 -[hidden]-> U1_2
+U1_2 -[hidden]-> U1_3
+
+' ===== A2. Регистрация и вход =====
+rectangle "Регистрация\nпо номеру телефона" as U2_1 <<mvp>>
+rectangle "Вход по SMS\nна номер телефона" as U2_2 <<mvp>>
+rectangle "Выход\nиз аккаунта" as U2_3 <<mvp>>
+rectangle "Вход через e-mail" as U2_4 <<release1>>
+rectangle "Вход через\nсоцсети" as U2_5 <<release1>>
+rectangle "Восстановление\nдоступа" as U2_6 <<release1>>
+
+A2 -[hidden]-> U2_1
+U2_1 -[hidden]-> U2_2
+U2_2 -[hidden]-> U2_3
+U2_3 -[hidden]-> U2_4
+U2_4 -[hidden]-> U2_5
+U2_5 -[hidden]-> U2_6
+
+' ===== A3. Поиск товаров =====
+rectangle "Просмотр\nкаталога" as U3_1 <<mvp>>
+rectangle "Поиск\nпо названию" as U3_2 <<mvp>>
+rectangle "Фильтр\nпо категории" as U3_3 <<release1>>
+rectangle "Фильтр\nпо цене" as U3_4 <<release1>>
+rectangle "Фильтр\nпо бренду" as U3_5 <<release1>>
+rectangle "Фильтр\nпо питомцу" as U3_6 <<release1>>
+
+A3 -[hidden]-> U3_1
+U3_1 -[hidden]-> U3_2
+U3_2 -[hidden]-> U3_3
+U3_3 -[hidden]-> U3_4
+U3_4 -[hidden]-> U3_5
+U3_5 -[hidden]-> U3_6
+
+' ===== A4. Карточка товара =====
+rectangle "Просмотр\nописания и фото" as U4_1 <<mvp>>
+rectangle "Проверка\nналичия в магазинах" as U4_2 <<mvp>>
+rectangle "Добавление\nв корзину" as U4_3 <<mvp>>
+rectangle "Добавление\nв избранное" as U4_4 <<release1>>
+rectangle "Чтение\nотзывов" as U4_5 <<release1>>
+rectangle "Написание\nотзыва" as U4_6 <<release1>>
+rectangle "Просмотр\nпохожих товаров" as U4_7 <<release2>>
+
+A4 -[hidden]-> U4_1
+U4_1 -[hidden]-> U4_2
+U4_2 -[hidden]-> U4_3
+U4_3 -[hidden]-> U4_4
+U4_4 -[hidden]-> U4_5
+U4_5 -[hidden]-> U4_6
+U4_6 -[hidden]-> U4_7
+
+' ===== A5. Корзина =====
+rectangle "Просмотр\nкорзины" as U5_1 <<mvp>>
+rectangle "Изменение\nколичества" as U5_2 <<mvp>>
+rectangle "Удаление\nтовара" as U5_3 <<mvp>>
+rectangle "Применение\nпромокода" as U5_4 <<release1>>
+
+A5 -[hidden]-> U5_1
+U5_1 -[hidden]-> U5_2
+U5_2 -[hidden]-> U5_3
+U5_3 -[hidden]-> U5_4
+
+' ===== A6. Оформление заказа =====
+rectangle "Выбор способа\nполучения" as U6_1 <<mvp>>
+rectangle "Выбор способа\nоплаты" as U6_2 <<mvp>>
+rectangle "Выбор адреса /\nмагазина самовывоза" as U6_3 <<mvp>>
+rectangle "Просмотр\nитоговой суммы" as U6_4 <<mvp>>
+rectangle "Просмотр\nсрока доставки" as U6_5 <<mvp>>
+
+A6 -[hidden]-> U6_1
+U6_1 -[hidden]-> U6_2
+U6_2 -[hidden]-> U6_3
+U6_3 -[hidden]-> U6_4
+U6_4 -[hidden]-> U6_5
+
+' ===== A7. Онлайн-оплата =====
+rectangle "Оплата\nбанковской картой" as U7_1 <<mvp>>
+rectangle "Оплата сразу" as U7_2 <<mvp>>
+rectangle "Оплата\nпри получении" as U7_3 <<release1>>
+rectangle "Оплата через\nСБП" as U7_4 <<release1>>
+rectangle "Оплата в\nрассрочку" as U7_5 <<release2>>
+
+A7 -[hidden]-> U7_1
+U7_1 -[hidden]-> U7_2
+U7_2 -[hidden]-> U7_3
+U7_3 -[hidden]-> U7_4
+U7_4 -[hidden]-> U7_5
+
+' ===== A8. Получение заказа =====
+rectangle "Получение\nкурьером" as U8_1 <<mvp>>
+rectangle "Получение\nсамовывозом" as U8_2 <<mvp>>
+rectangle "Отслеживание\nдоставки" as U8_3 <<release1>>
+
+A8 -[hidden]-> U8_1
+U8_1 -[hidden]-> U8_2
+U8_2 -[hidden]-> U8_3
+
+' ===== A9. Профиль и лояльность =====
+rectangle "Просмотр\nпрофиля" as U9_1 <<mvp>>
+rectangle "Редактирование\nконтактов" as U9_2 <<mvp>>
+rectangle "Просмотр\nистории заказов" as U9_3 <<mvp>>
+rectangle "Повторение\nзаказа" as U9_4 <<mvp>>
+rectangle "Просмотр\nскидок и бонусов" as U9_5 <<release1>>
+
+A9 -[hidden]-> U9_1
+U9_1 -[hidden]-> U9_2
+U9_2 -[hidden]-> U9_3
+U9_3 -[hidden]-> U9_4
+U9_4 -[hidden]-> U9_5
+
+' ===== A10. Избранное и рекомендации =====
+rectangle "Добавление\nв избранное" as U10_1 <<release1>>
+rectangle "Просмотр\nизбранного" as U10_2 <<release1>>
+rectangle "Удаление\nиз избранного" as U10_3 <<release1>>
+rectangle "Получение\nрекомендаций" as U10_4 <<release2>>
+
+A10 -[hidden]-> U10_1
+U10_1 -[hidden]-> U10_2
+U10_2 -[hidden]-> U10_3
+U10_3 -[hidden]-> U10_4
+
+' ===== A11. Объявления о животных =====
+rectangle "Размещение\nобъявления заводчиком" as U11_1 <<release1>>
+rectangle "Просмотр\nобъявлений" as U11_2 <<release1>>
+rectangle "Редактирование\nобъявления" as U11_6 <<release1>>
+rectangle "Снятие\nобъявления" as U11_7 <<release1>>
+rectangle "Фильтр\nпо породе" as U11_3 <<release2>>
+rectangle "Фильтр\nпо городу" as U11_4 <<release2>>
+rectangle "Связь\nс заводчиком" as U11_5 <<release3>>
+
+A11 -[hidden]-> U11_1
+U11_1 -[hidden]-> U11_2
+U11_2 -[hidden]-> U11_6
+U11_6 -[hidden]-> U11_7
+U11_7 -[hidden]-> U11_3
+U11_3 -[hidden]-> U11_4
+U11_4 -[hidden]-> U11_5
+
+' ===== A14. Донаты приютам =====
+rectangle "Просмотр\nсписка приютов" as U14_1 <<release1>>
+rectangle "Выбор\nприюта" as U14_2 <<release1>>
+rectangle "Настройка\nежемесячного доната" as U14_3 <<release1>>
+rectangle "Отключение\nподписки" as U14_5 <<release1>>
+rectangle "Просмотр\nистории донатов" as U14_4 <<release2>>
+rectangle "Сохранение\nизбранных приютов" as U14_6 <<release3>>
+
+A14 -[hidden]-> U14_1
+U14_1 -[hidden]-> U14_2
+U14_2 -[hidden]-> U14_3
+U14_3 -[hidden]-> U14_5
+U14_5 -[hidden]-> U14_4
+U14_4 -[hidden]-> U14_6
+
+' ===== A12. Ветклиники =====
+rectangle "Просмотр\nсписка клиник" as U12_1 <<release2>>
+rectangle "Фильтр\nпо городу" as U12_8 <<release2>>
+rectangle "Выбор врача\nи времени" as U12_2 <<release2>>
+rectangle "Запись\nв ветклинику" as U12_3 <<release2>>
+rectangle "Просмотр\nсвоих записей" as U12_4 <<release2>>
+rectangle "Отмена\nзаписи" as U12_5 <<release2>>
+rectangle "Оставление\nотзыва" as U12_6 <<release3>>
+rectangle "Напоминание\nо приёме" as U12_7 <<release3>>
+rectangle "Просмотр\nотзывов" as U12_9 <<release3>>
+rectangle "Рекомендации\nветклиник" as U12_10 <<longterm>>
+
+A12 -[hidden]-> U12_1
+U12_1 -[hidden]-> U12_8
+U12_8 -[hidden]-> U12_2
+U12_2 -[hidden]-> U12_3
+U12_3 -[hidden]-> U12_4
+U12_4 -[hidden]-> U12_5
+U12_5 -[hidden]-> U12_6
+U12_6 -[hidden]-> U12_7
+U12_7 -[hidden]-> U12_9
+U12_9 -[hidden]-> U12_10
+
+' ===== A13. Услуги для животных =====
+rectangle "Запись\nна стрижку" as U13_1 <<release3>>
+rectangle "Запись\nна выгул" as U13_2 <<release3>>
+rectangle "Фильтр\nпо типу услуги" as U13_7 <<release3>>
+rectangle "Фильтр\nпо городу" as U13_8 <<release3>>
+rectangle "Выбор даты\nи времени" as U13_3 <<release3>>
+rectangle "Просмотр\nсвоих записей" as U13_4 <<release3>>
+rectangle "Оставление\nотзыва" as U13_5 <<longterm>>
+rectangle "Напоминание\nо записи" as U13_6 <<longterm>>
+rectangle "Просмотр\nотзывов" as U13_9 <<longterm>>
+rectangle "Рекомендации\nуслуг" as U13_10 <<longterm>>
+
+A13 -[hidden]-> U13_1
+U13_1 -[hidden]-> U13_2
+U13_2 -[hidden]-> U13_7
+U13_7 -[hidden]-> U13_8
+U13_8 -[hidden]-> U13_3
+U13_3 -[hidden]-> U13_4
+U13_4 -[hidden]-> U13_5
+U13_5 -[hidden]-> U13_6
+U13_6 -[hidden]-> U13_9
+U13_9 -[hidden]-> U13_10
+
+@enduml
