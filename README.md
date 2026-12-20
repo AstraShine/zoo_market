@@ -144,10 +144,10 @@
 #### 1. Основной сценарий
 ![S1 Order Payment Delivery: Main](diagrams/S1_Main.svg)
 
-#### 2. Выбор способа получения
+#### 2. Авторизация
 ![S1 Order Payment Delivery: Auth](diagrams/S1_1_Auth.svg)
 
-#### 3. Авторизация
+#### 3. Выбор способа получения
 ![S1 Order Payment Delivery: DeliveryChoice](diagrams/S1_2_DeliveryChoice.svg)
 
 #### 4. Онлайн-оплата заказа
